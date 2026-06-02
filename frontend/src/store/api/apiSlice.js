@@ -1,0 +1,27 @@
+import { api } from "../../utils/axiosConfig";
+
+export const apiClient = {
+  getProducts: async (params = {}) => (await api.get("/products", { params })).data,
+  getProductById: async (id) => (await api.get(`/products/${id}`)).data,
+  getCurrentUser: async () => (await api.get("/auth/me")).data,
+  updateProfile: async (payload) => (await api.patch("/auth/profile", payload)).data,
+  login: async (payload) => (await api.post("/auth/login", payload)).data,
+  register: async (payload) => (await api.post("/auth/register", payload)).data,
+  logout: async () => (await api.post("/auth/logout")).data,
+  getCart: async () => (await api.get("/cart")).data,
+  addCartItem: async (payload) => (await api.post("/cart/items", payload)).data,
+  updateCartItem: async (itemId, payload) => (await api.put(`/cart/items/${itemId}`, payload)).data,
+  removeCartItem: async (itemId) => (await api.delete(`/cart/items/${itemId}`)).data,
+  createOrder: async (payload) => (await api.post("/orders", payload)).data,
+  getOrders: async () => (await api.get("/orders")).data,
+  getAllOrders: async () => (await api.get("/orders/all")).data,
+  updateOrderStatus: async (id, payload) => (await api.patch(`/orders/${id}/status`, payload)).data,
+  getAdminDashboard: async () => (await api.get("/admin/dashboard")).data,
+  getAdminUsers: async () => (await api.get("/admin/users")).data,
+  updateAdminUser: async (userId, payload) => (await api.patch(`/admin/users/${userId}`, payload)).data,
+  deleteAdminUser: async (userId) => (await api.delete(`/admin/users/${userId}`)).data,
+  seedTemplateProducts: async () => (await api.post("/admin/products/seed-templates")).data,
+  createProduct: async (payload) => (await api.post("/products", payload)).data,
+  updateProduct: async (id, payload) => (await api.put(`/products/${id}`, payload)).data,
+  deleteProduct: async (id) => (await api.delete(`/products/${id}`)).data,
+};
